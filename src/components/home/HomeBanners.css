@@ -1,5 +1,7 @@
 
-/* HomeBanners.css */
+/* =========================================
+   HERO BANNERS
+========================================= */
 
 .vd-hero-grid {
   display: grid;
@@ -10,11 +12,11 @@
 
 .vd-hero-banner {
   position: relative;
-  min-width: 0;
-  min-height: 310px;
-  overflow: hidden;
   display: flex;
   align-items: center;
+  min-width: 0;
+  min-height: 290px;
+  overflow: hidden;
   isolation: isolate;
   border-radius: 14px;
   background-color: #344f5e;
@@ -23,10 +25,7 @@
   color: #fff;
 }
 
-.vd-hero-banquet {
-  background-image: url("https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85");
-}
-
+/* Farmhouse image */
 .vd-hero-retreat {
   background-image: var(--hero-bg);
   background-position: center;
@@ -34,6 +33,14 @@
   background-repeat: no-repeat;
 }
 
+/* Banquet image */
+.vd-hero-banquet {
+  background-image: url("https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=85");
+  background-position: center;
+  background-size: cover;
+}
+
+/* Overlay */
 .vd-hero-overlay {
   position: absolute;
   z-index: -1;
@@ -41,72 +48,64 @@
   background: linear-gradient(
     90deg,
     rgba(13, 27, 22, 0.88) 0%,
-    rgba(13, 27, 22, 0.62) 52%,
-    rgba(13, 27, 22, 0.12) 100%
+    rgba(13, 27, 22, 0.65) 48%,
+    rgba(13, 27, 22, 0.2) 100%
   );
 }
 
+/* Content */
 .vd-hero-content {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 490px;
-  padding: 30px;
+  max-width: 450px;
+  padding: 28px;
   color: #fff;
 }
 
 .vd-hero-tag {
-  display: inline-block;
-  margin-bottom: 15px;
-  padding: 7px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 30px;
-  background: rgba(255, 255, 255, 0.12);
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.9px;
-}
-
-.vd-hero-top-action {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 12px;
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 10px;
-  font-weight: 600;
+  margin-bottom: 14px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
 .vd-hero-content h1,
 .vd-hero-content h2 {
-  max-width: 400px;
-  margin: 0 0 13px;
+  max-width: 390px;
+  margin: 0 0 11px;
   color: #fff;
   font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(26px, 2.5vw, 37px);
+  font-size: clamp(26px, 2.4vw, 34px);
   font-weight: 600;
-  line-height: 1.17;
-  letter-spacing: -0.4px;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
 }
 
 .vd-hero-content p {
-  max-width: 360px;
-  margin: 0 0 22px;
+  max-width: 340px;
+  margin: 0 0 18px;
   color: rgba(255, 255, 255, 0.9);
   font-size: 12px;
-  line-height: 1.8;
+  line-height: 1.7;
 }
 
+/* CTA */
 .vd-hero-actions {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .vd-hero-actions .vd-primary-button,
 .vd-hero-actions .vd-light-button {
-  min-height: 41px;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -117,7 +116,9 @@
   font-size: 11px;
   font-weight: 700;
   text-decoration: none;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
 }
 
 .vd-hero-actions .vd-primary-button {
@@ -140,11 +141,18 @@
   background: #14281c;
 }
 
+/* Compact feature text */
 .vd-hero-note {
-  color: rgba(255, 255, 255, 0.9);
+  display: block;
+  margin-top: 13px;
+  color: rgba(255, 255, 255, 0.88);
   font-size: 10px;
   line-height: 1.5;
 }
+
+/* =========================================
+   TABLET
+========================================= */
 
 @media (max-width: 1000px) {
   .vd-hero-grid {
@@ -152,7 +160,7 @@
   }
 
   .vd-hero-banner {
-    min-height: 285px;
+    min-height: 270px;
   }
 
   .vd-hero-content {
@@ -161,9 +169,13 @@
 
   .vd-hero-content h1,
   .vd-hero-content h2 {
-    font-size: 27px;
+    font-size: 26px;
   }
 }
+
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 700px) {
   .vd-hero-grid {
@@ -172,18 +184,18 @@
   }
 
   .vd-hero-banner {
-    min-height: 255px;
+    min-height: 240px;
     border-radius: 12px;
   }
 
   .vd-hero-content {
-    padding: 23px;
+    padding: 22px;
   }
 
   .vd-hero-content h1,
   .vd-hero-content h2 {
     max-width: 340px;
-    font-size: 29px;
+    font-size: 28px;
   }
 
   .vd-hero-content p {
@@ -192,9 +204,13 @@
   }
 }
 
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
 @media (max-width: 380px) {
   .vd-hero-banner {
-    min-height: 270px;
+    min-height: 245px;
   }
 
   .vd-hero-content {
@@ -203,11 +219,16 @@
 
   .vd-hero-content h1,
   .vd-hero-content h2 {
-    font-size: 25px;
+    font-size: 24px;
   }
 
   .vd-hero-tag {
     font-size: 8px;
   }
+
+  .vd-hero-actions .vd-primary-button,
+  .vd-hero-actions .vd-light-button {
+    padding: 0 12px;
+    font-size: 10px;
+  }
 }
- 

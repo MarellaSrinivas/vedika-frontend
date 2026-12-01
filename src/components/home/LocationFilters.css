@@ -1,33 +1,57 @@
 
-/* LocationFilters.css */
+/* =========================================
+   LOCATION FILTER BAR
+========================================= */
 
 .vd-location-bar {
   width: 100%;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
+  flex-direction: column;
+  gap: 12px;
   margin-top: 26px;
-  padding-bottom: 17px;
+  padding-bottom: 16px;
   border-bottom: 1px solid #e6e8e1;
   scroll-margin-top: 100px;
 }
 
+/* Horizontal location scrolling */
 .vd-location-chips {
+  width: 100%;
   min-width: 0;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 9px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 3px 2px 9px;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5c5 transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+.vd-location-chips::-webkit-scrollbar {
+  height: 4px;
+}
+
+.vd-location-chips::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.vd-location-chips::-webkit-scrollbar-thumb {
+  background: #cbd5c5;
+  border-radius: 20px;
 }
 
 .vd-location-chip {
-  min-height: 35px;
+  min-height: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 0 12px;
+  gap: 7px;
+  flex-shrink: 0;
+  padding: 0 14px;
   border: 1px solid #e2e7df;
   border-radius: 25px;
   background: #fff;
@@ -39,13 +63,15 @@
   transition:
     background 0.2s ease,
     border-color 0.2s ease,
-    color 0.2s ease;
+    color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .vd-location-chip:hover {
   border-color: #1f3a2a;
   background: #f5f7f2;
   color: #1f3a2a;
+  transform: translateY(-1px);
 }
 
 .vd-location-chip.selected {
@@ -55,10 +81,27 @@
 }
 
 .vd-chip-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 20px;
+  background: rgba(31, 58, 42, 0.07);
   font-size: 10px;
-  font-weight: 500;
-  opacity: 0.75;
+  font-weight: 600;
+  opacity: 0.85;
 }
+
+.vd-location-chip.selected .vd-chip-count {
+  background: rgba(255, 255, 255, 0.17);
+  color: #fff;
+}
+
+/* =========================================
+   FILTER ACTIONS
+========================================= */
 
 .vd-filter-actions {
   display: flex;
@@ -101,7 +144,7 @@
 }
 
 .vd-sort-control select {
-  max-width: 145px;
+  max-width: 160px;
   padding: 8px 5px;
   outline: none;
   border: 0;
@@ -135,11 +178,13 @@
   color: #1f3a2a;
 }
 
+/* =========================================
+   TABLET
+========================================= */
+
 @media (max-width: 1100px) {
   .vd-location-bar {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
 
   .vd-location-chips {
@@ -148,37 +193,35 @@
 
   .vd-filter-actions {
     width: 100%;
-    justify-content: flex-start;
+    justify-content: flex-end;
   }
 }
 
+/* =========================================
+   MOBILE
+========================================= */
+
 @media (max-width: 600px) {
   .vd-location-bar {
-    gap: 13px;
+    gap: 10px;
     margin-top: 20px;
-    padding-bottom: 13px;
+    padding-bottom: 12px;
   }
 
   .vd-location-chips {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 5px;
-    scrollbar-width: none;
-  }
-
-  .vd-location-chips::-webkit-scrollbar {
-    display: none;
+    gap: 7px;
+    padding-bottom: 7px;
   }
 
   .vd-location-chip {
     min-height: 33px;
-    padding: 0 10px;
+    padding: 0 11px;
     font-size: 10px;
   }
 
   .vd-filter-actions {
+    justify-content: space-between;
     gap: 6px;
-    flex-wrap: wrap;
   }
 
   .vd-filter-button {
@@ -187,6 +230,7 @@
 
   .vd-sort-control {
     margin-left: auto;
+    gap: 3px;
   }
 
   .vd-sort-control select {
@@ -199,6 +243,10 @@
     height: 33px;
   }
 }
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
 
 @media (max-width: 360px) {
   .vd-filter-actions {
